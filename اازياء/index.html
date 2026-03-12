@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خس معانا</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', sans-serif; }
+    html, body { height: 100%; margin: 0; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .glow-green {
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+    }
+    
+    .glow-orange {
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+    }
+    
+    .nav-item {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #22c55e, #84cc16);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .nav-item:hover::after {
+      width: 100%;
+    }
+    
+    .section-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .section-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .pulse-ring {
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    
+    .scroll-container {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    
+    .modal-overlay {
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+    }
+    
+    .recipe-card {
+      transition: all 0.3s ease;
+    }
+    
+    .recipe-card:hover {
+      transform: scale(1.05);
+    }
+    
+    .tab-btn.active {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #22c55e, #84cc16, #eab308);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="gradient-bg text-white h-full">
+  <div class="scroll-container"><!-- Header -->
+   <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between"><!-- Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToSection('home')">
+       <div class="relative">
+        <svg class="w-14 h-14 floating" viewbox="0 0 100 100"><!-- Bowl --> <ellipse cx="50" cy="65" rx="40" ry="20" fill="#4ade80" opacity="0.3" /> <path d="M10 50 Q10 80 50 80 Q90 80 90 50" fill="#22c55e" stroke="#16a34a" stroke-width="2" /> <!-- Salad items --> <circle cx="35" cy="45" r="8" fill="#ef4444" /> <circle cx="55" cy="40" r="6" fill="#f97316" /> <circle cx="70" cy="48" r="7" fill="#fbbf24" /> <ellipse cx="45" cy="55" rx="10" ry="5" fill="#84cc16" /> <ellipse cx="60" cy="58" rx="8" ry="4" fill="#22c55e" /> <path d="M30 35 Q35 25 40 35" stroke="#16a34a" stroke-width="3" fill="none" /> <path d="M55 30 Q60 20 65 30" stroke="#16a34a" stroke-width="3" fill="none" />
+        </svg>
+        <div class="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full pulse-ring"></div>
+       </div>
+       <div>
+        <h1 id="site-title" class="text-2xl font-black bg-gradient-to-r from-green-400 to-lime-400 bg-clip-text text-transparent">خس معانا</h1>
+        <p id="hero-subtitle" class="text-xs text-gray-400">دليلك الشامل للصحة واللياقة</p>
+       </div>
+      </div><!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6"><button onclick="scrollToSection('women')" class="nav-item text-gray-300 hover:text-green-400 font-medium">تخسيس النساء</button> <button onclick="scrollToSection('men')" class="nav-item text-gray-300 hover:text-orange-400 font-medium">بناء العضلات</button> <button onclick="scrollToSection('kids')" class="nav-item text-gray-300 hover:text-blue-400 font-medium">صحة الأطفال</button> <button onclick="scrollToSection('pregnant')" class="nav-item text-gray-300 hover:text-pink-400 font-medium">الحوامل</button> <button onclick="scrollToSection('food')" class="nav-item text-gray-300 hover:text-yellow-400 font-medium">أطعمة صحية</button> <button onclick="scrollToSection('sweets')" class="nav-item text-gray-300 hover:text-purple-400 font-medium">حلويات صحية</button> <button onclick="scrollToSection('oils')" class="nav-item text-gray-300 hover:text-amber-400 font-medium">الزيوت</button> <button onclick="scrollToSection('info')" class="nav-item text-gray-300 hover:text-cyan-400 font-medium">معلومات عامة</button>
+      </nav><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Nav -->
+     <nav id="mobile-nav" class="lg:hidden hidden mt-4 pb-4 border-t border-white/10 pt-4">
+      <div class="grid grid-cols-2 gap-3"><button onclick="scrollToSection('women'); toggleMobileMenu();" class="p-3 rounded-xl bg-green-500/20 text-green-400 font-medium text-sm">تخسيس النساء</button> <button onclick="scrollToSection('men'); toggleMobileMenu();" class="p-3 rounded-xl bg-orange-500/20 text-orange-400 font-medium text-sm">بناء العضلات</button> <button onclick="scrollToSection('kids'); toggleMobileMenu();" class="p-3 rounded-xl bg-blue-500/20 text-blue-400 font-medium text-sm">صحة الأطفال</button> <button onclick="scrollToSection('pregnant'); toggleMobileMenu();" class="p-3 rounded-xl bg-pink-500/20 text-pink-400 font-medium text-sm">الحوامل</button> <button onclick="scrollToSection('food'); toggleMobileMenu();" class="p-3 rounded-xl bg-yellow-500/20 text-yellow-400 font-medium text-sm">أطعمة صحية</button> <button onclick="scrollToSection('sweets'); toggleMobileMenu();" class="p-3 rounded-xl bg-purple-500/20 text-purple-400 font-medium text-sm">حلويات صحية</button> <button onclick="scrollToSection('oils'); toggleMobileMenu();" class="p-3 rounded-xl bg-amber-500/20 text-amber-400 font-medium text-sm">الزيوت</button> <button onclick="scrollToSection('info'); toggleMobileMenu();" class="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 font-medium text-sm">معلومات عامة</button>
+      </div>
+     </nav>
+    </div>
+   </header><!-- Hero Section -->
+   <section id="home" class="relative py-16 px-4 overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+     <div class="absolute top-20 left-10 w-32 h-32 bg-green-500 rounded-full blur-3xl"></div>
+     <div class="absolute bottom-20 right-10 w-40 h-40 bg-orange-500 rounded-full blur-3xl"></div>
+     <div class="absolute top-40 right-1/4 w-24 h-24 bg-blue-500 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-6xl font-black mb-6"><span class="bg-gradient-to-r from-green-400 via-lime-400 to-yellow-400 bg-clip-text text-transparent">حياة صحية</span> <br><span class="text-white">تبدأ من هنا</span></h2>
+      <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">موقعك الشامل لكل ما يخص التغذية السليمة، التخسيس، بناء العضلات، وصحة العائلة</p>
+     </div><!-- Quick Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      <div class="card-gradient rounded-2xl p-6 text-center">
+       <div class="text-3xl font-black text-green-400">
+        365
+       </div>
+       <div class="text-sm text-gray-400">
+        يوم من الجداول
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center">
+       <div class="text-3xl font-black text-orange-400">
+        50+
+       </div>
+       <div class="text-sm text-gray-400">
+        وصفة صحية
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center">
+       <div class="text-3xl font-black text-blue-400">
+        100+
+       </div>
+       <div class="text-sm text-gray-400">
+        نصيحة طبية
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center">
+       <div class="text-3xl font-black text-pink-400">
+        ∞
+       </div>
+       <div class="text-sm text-gray-400">
+        حب ودعم
+       </div>
+      </div>
+     </div><!-- Section Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div onclick="scrollToSection('women')" class="section-card card-gradient rounded-3xl p-6 cursor-pointer glow-green">
+       <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mb-4"><span class="text-4xl">👩</span>
+       </div>
+       <h3 class="text-xl font-bold text-green-400 mb-2">تخسيس النساء</h3>
+       <p class="text-gray-400 text-sm">جدول سنوي كامل للتخسيس مع نظام غذائي متوازن</p>
+      </div>
+      <div onclick="scrollToSection('men')" class="section-card card-gradient rounded-3xl p-6 cursor-pointer glow-orange">
+       <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center mb-4"><span class="text-4xl">💪</span>
+       </div>
+       <h3 class="text-xl font-bold text-orange-400 mb-2">بناء العضلات</h3>
+       <p class="text-gray-400 text-sm">برامج تضخيم وبناء عضلات مع البروتينات المناسبة</p>
+      </div>
+      <div onclick="scrollToSection('kids')" class="section-card card-gradient rounded-3xl p-6 cursor-pointer" style="box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);">
+       <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-4"><span class="text-4xl">👶</span>
+       </div>
+       <h3 class="text-xl font-bold text-blue-400 mb-2">صحة الأطفال</h3>
+       <p class="text-gray-400 text-sm">نظام غذائي صحي للأطفال وتحذيرات مهمة</p>
+      </div>
+      <div onclick="scrollToSection('pregnant')" class="section-card card-gradient rounded-3xl p-6 cursor-pointer" style="box-shadow: 0 0 30px rgba(236, 72, 153, 0.3);">
+       <div class="w-16 h-16 bg-pink-500/20 rounded-2xl flex items-center justify-center mb-4"><span class="text-4xl">🤰</span>
+       </div>
+       <h3 class="text-xl font-bold text-pink-400 mb-2">الحوامل</h3>
+       <p class="text-gray-400 text-sm">معلومات شاملة للمرأة الحامل والتغذية السليمة</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Women Weight Loss Section -->
+   <section id="women" class="py-16 px-4 bg-gradient-to-b from-transparent via-green-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-green-500/20 rounded-full text-green-400 text-sm font-medium mb-4">👩 للنساء</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">برنامج التخسيس السنوي</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">جدول شامل لمدة 12 شهر مصمم خصيصاً للنساء</p>
+     </div><!-- Monthly Tabs -->
+     <div class="flex flex-wrap justify-center gap-2 mb-8"><button onclick="showMonth('m1')" class="tab-btn active px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m1">يناير</button> <button onclick="showMonth('m2')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m2">فبراير</button> <button onclick="showMonth('m3')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m3">مارس</button> <button onclick="showMonth('m4')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m4">أبريل</button> <button onclick="showMonth('m5')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m5">مايو</button> <button onclick="showMonth('m6')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m6">يونيو</button> <button onclick="showMonth('m7')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m7">يوليو</button> <button onclick="showMonth('m8')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m8">أغسطس</button> <button onclick="showMonth('m9')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m9">سبتمبر</button> <button onclick="showMonth('m10')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m10">أكتوبر</button> <button onclick="showMonth('m11')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m11">نوفمبر</button> <button onclick="showMonth('m12')" class="tab-btn px-4 py-2 rounded-full bg-white/10 text-sm font-medium transition-all" id="tab-m12">ديسمبر</button>
+     </div><!-- Month Content -->
+     <div id="month-content" class="card-gradient rounded-3xl p-6 md:p-8">
+      <div id="m1" class="month-panel">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🌟 يناير - شهر البداية القوية</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3 flex items-center gap-2">🍽️ وجبة الإفطار</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• 2 بيضة مسلوقة + خيار وطماطم</li>
+          <li>• شريحة توست أسمر + ملعقة جبنة قريش</li>
+          <li>• كوب شاي أخضر بدون سكر</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3 flex items-center gap-2">🥗 وجبة الغداء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• 150 جرام صدر دجاج مشوي</li>
+          <li>• طبق سلطة خضراء كبير</li>
+          <li>• 3 ملاعق أرز بني</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3 flex items-center gap-2">🌙 وجبة العشاء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• كوب زبادي خالي الدسم</li>
+          <li>• ثمرة فاكهة (تفاح أو برتقال)</li>
+          <li>• 5 حبات لوز</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3 flex items-center gap-2">🏃‍♀️ التمارين</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• مشي 30 دقيقة يومياً</li>
+          <li>• تمارين إحماء 10 دقائق</li>
+          <li>• يوجا خفيفة 15 دقيقة</li>
+         </ul>
+        </div>
+       </div>
+       <div class="mt-6 p-4 bg-green-500/10 rounded-xl border border-green-500/30">
+        <p class="text-green-400 font-medium">💡 نصيحة الشهر: ابدأي ببطء ولا تتعجلي النتائج. الهدف خسارة 2-3 كيلو هذا الشهر.</p>
+       </div>
+      </div>
+      <div id="m2" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">💪 فبراير - زيادة الكثافة</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🍽️ وجبة الإفطار</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• شوفان بالحليب خالي الدسم</li>
+          <li>• ملعقة عسل + موزة</li>
+          <li>• كوب قهوة سوداء</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🥗 وجبة الغداء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• سمك مشوي 200 جرام</li>
+          <li>• خضار سوتيه</li>
+          <li>• ثمرة بطاطا مشوية صغيرة</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🌙 وجبة العشاء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• سلطة تونة خفيفة</li>
+          <li>• خبز أسمر شريحة واحدة</li>
+          <li>• كوب شاي أعشاب</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🏃‍♀️ التمارين</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• مشي سريع 40 دقيقة</li>
+          <li>• تمارين كارديو 20 دقيقة</li>
+          <li>• تمارين بطن 15 دقيقة</li>
+         </ul>
+        </div>
+       </div>
+       <div class="mt-6 p-4 bg-green-500/10 rounded-xl border border-green-500/30">
+        <p class="text-green-400 font-medium">💡 نصيحة الشهر: زيدي من شرب الماء إلى 3 لتر يومياً.</p>
+       </div>
+      </div>
+      <div id="m3" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🔥 مارس - حرق الدهون</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🍽️ وجبة الإفطار</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• عجة بياض البيض مع الخضار</li>
+          <li>• توست أسمر</li>
+          <li>• عصير برتقال طازج</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🥗 وجبة الغداء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• شوربة خضار</li>
+          <li>• صدر دجاج 150 جرام</li>
+          <li>• سلطة خضراء</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🌙 وجبة العشاء</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• جبنة قريش مع خيار</li>
+          <li>• كوب حليب خالي الدسم</li>
+         </ul>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5">
+         <h4 class="font-bold text-white mb-3">🏃‍♀️ التمارين</h4>
+         <ul class="space-y-2 text-gray-300 text-sm">
+          <li>• HIIT 25 دقيقة</li>
+          <li>• سباحة أو مشي 45 دقيقة</li>
+          <li>• تمارين مقاومة خفيفة</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Similar structure for months 4-12 -->
+      <div id="m4" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🌸 أبريل - التثبيت</h3>
+       <p class="text-gray-300">استمري على نفس النظام مع تقليل الكربوهيدرات قليلاً...</p>
+      </div>
+      <div id="m5" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">☀️ مايو - الانطلاقة</h3>
+       <p class="text-gray-300">زيادة البروتين والتمارين...</p>
+      </div>
+      <div id="m6" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🏖️ يونيو - الاستعداد للصيف</h3>
+       <p class="text-gray-300">تكثيف تمارين شد الجسم...</p>
+      </div>
+      <div id="m7" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🌊 يوليو - المحافظة</h3>
+       <p class="text-gray-300">الحفاظ على الوزن المثالي...</p>
+      </div>
+      <div id="m8" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🍂 أغسطس - التجديد</h3>
+       <p class="text-gray-300">تغيير الروتين والوجبات...</p>
+      </div>
+      <div id="m9" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🍁 سبتمبر - التحدي</h3>
+       <p class="text-gray-300">تحدي الـ 30 يوم...</p>
+      </div>
+      <div id="m10" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🎃 أكتوبر - الاستمرارية</h3>
+       <p class="text-gray-300">المواظبة على النظام...</p>
+      </div>
+      <div id="m11" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🍂 نوفمبر - القوة</h3>
+       <p class="text-gray-300">تمارين القوة والمقاومة...</p>
+      </div>
+      <div id="m12" class="month-panel hidden">
+       <h3 class="text-2xl font-bold text-green-400 mb-6">🎄 ديسمبر - الاحتفال</h3>
+       <p class="text-gray-300">الحفاظ على النتائج في الأعياد...</p>
+      </div>
+     </div><!-- Tummy & Glutes Section -->
+     <div class="mt-12">
+      <h3 class="text-2xl font-bold text-white mb-6 text-center">🎯 تمارين شد البطن والمؤخرة</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="card-gradient rounded-3xl p-6">
+        <h4 class="text-xl font-bold text-green-400 mb-4 flex items-center gap-2"><span class="text-2xl">🏋️‍♀️</span> تمارين شد البطن</h4>
+        <div class="space-y-3">
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">البلانك (Plank)</h5>
+          <p class="text-gray-400 text-sm">30 ثانية × 3 مجموعات - ابدأي بـ 15 ثانية وزيدي تدريجياً</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">الكرانش (Crunches)</h5>
+          <p class="text-gray-400 text-sm">15 تكرار × 3 مجموعات - ركزي على عضلات البطن العلوية</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">رفع الأرجل (Leg Raises)</h5>
+          <p class="text-gray-400 text-sm">12 تكرار × 3 مجموعات - لعضلات البطن السفلية</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">الدراجة (Bicycle)</h5>
+          <p class="text-gray-400 text-sm">20 تكرار × 3 مجموعات - للعضلات الجانبية</p>
+         </div>
+        </div>
+       </div>
+       <div class="card-gradient rounded-3xl p-6">
+        <h4 class="text-xl font-bold text-pink-400 mb-4 flex items-center gap-2"><span class="text-2xl">🍑</span> تمارين شد المؤخرة</h4>
+        <div class="space-y-3">
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">السكوات (Squats)</h5>
+          <p class="text-gray-400 text-sm">15 تكرار × 4 مجموعات - الملك لتمارين المؤخرة</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">اللانج (Lunges)</h5>
+          <p class="text-gray-400 text-sm">12 تكرار لكل رجل × 3 مجموعات</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">الجسر (Glute Bridge)</h5>
+          <p class="text-gray-400 text-sm">20 تكرار × 3 مجموعات - ارفعي الحوض للأعلى</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h5 class="font-bold text-white mb-2">ركلة الحمار (Donkey Kicks)</h5>
+          <p class="text-gray-400 text-sm">15 تكرار لكل رجل × 3 مجموعات</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Men Muscle Building Section -->
+   <section id="men" class="py-16 px-4 bg-gradient-to-b from-transparent via-orange-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-orange-500/20 rounded-full text-orange-400 text-sm font-medium mb-4">💪 للرجال</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">برنامج بناء العضلات</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">خطة شاملة للتضخيم وبناء الكتلة العضلية</p>
+     </div>
+     <div class="grid lg:grid-cols-3 gap-6 mb-12"><!-- Protein Sources -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-orange-400 mb-4 flex items-center gap-2"><span class="text-2xl">🥩</span> مصادر البروتين</h3>
+       <div class="space-y-3">
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">صدر دجاج</span> <span class="text-orange-400 font-bold">31g/100g</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">لحم بقري</span> <span class="text-orange-400 font-bold">26g/100g</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">سمك سلمون</span> <span class="text-orange-400 font-bold">25g/100g</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">البيض</span> <span class="text-orange-400 font-bold">13g/100g</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">الفول</span> <span class="text-orange-400 font-bold">8g/100g</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-white/5 rounded-xl"><span class="text-white">العدس</span> <span class="text-orange-400 font-bold">9g/100g</span>
+        </div>
+       </div>
+      </div><!-- Weekly Schedule -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-orange-400 mb-4 flex items-center gap-2"><span class="text-2xl">📅</span> جدول التمرين الأسبوعي</h3>
+       <div class="space-y-2">
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">السبت:</span> <span class="text-gray-300"> صدر + ترايسبس</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الأحد:</span> <span class="text-gray-300"> ظهر + بايسبس</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الإثنين:</span> <span class="text-gray-300"> أرجل</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الثلاثاء:</span> <span class="text-gray-300"> راحة</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الأربعاء:</span> <span class="text-gray-300"> كتف + بطن</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الخميس:</span> <span class="text-gray-300"> ذراع كامل</span>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl"><span class="text-orange-400 font-bold">الجمعة:</span> <span class="text-gray-300"> راحة أو كارديو خفيف</span>
+        </div>
+       </div>
+      </div><!-- Daily Meal Plan -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-orange-400 mb-4 flex items-center gap-2"><span class="text-2xl">🍽️</span> النظام الغذائي اليومي</h3>
+       <div class="space-y-3">
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          الإفطار (7 صباحاً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          4 بيضات + شوفان + موز
+         </div>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          سناك (10 صباحاً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          مكسرات + زبادي يوناني
+         </div>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          الغداء (1 ظهراً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          300g صدر دجاج + أرز + خضار
+         </div>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          قبل التمرين (4 عصراً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          موزة + قهوة سوداء
+         </div>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          بعد التمرين (7 مساءً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          شيك بروتين + تمر
+         </div>
+        </div>
+        <div class="p-3 bg-white/5 rounded-xl">
+         <div class="font-bold text-white text-sm">
+          العشاء (9 مساءً)
+         </div>
+         <div class="text-gray-400 text-xs">
+          سمك أو لحم + سلطة
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Gym Mistakes -->
+     <div class="card-gradient rounded-3xl p-6 md:p-8">
+      <h3 class="text-2xl font-bold text-red-400 mb-6 flex items-center gap-2"><span class="text-3xl">⚠️</span> أخطاء شائعة في الجيم - تجنبها!</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ عدم الإحماء</h4>
+        <p class="text-gray-400 text-sm">يسبب إصابات خطيرة. اقضِ 10 دقائق إحماء قبل أي تمرين.</p>
+       </div>
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ رفع أوزان ثقيلة جداً</h4>
+        <p class="text-gray-400 text-sm">الأداء الصحيح أهم من الوزن. ابدأ خفيف وزد تدريجياً.</p>
+       </div>
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ إهمال تمارين الأرجل</h4>
+        <p class="text-gray-400 text-sm">تمارين الأرجل تفرز هرمونات تساعد في بناء كل الجسم.</p>
+       </div>
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ عدم الراحة الكافية</h4>
+        <p class="text-gray-400 text-sm">العضلات تنمو أثناء الراحة. نم 7-8 ساعات يومياً.</p>
+       </div>
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ إهمال التغذية</h4>
+        <p class="text-gray-400 text-sm">70% من النتائج من التغذية. كل 1.5-2 جرام بروتين/كيلو من وزنك.</p>
+       </div>
+       <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+        <h4 class="font-bold text-red-400 mb-2">❌ تمرين نفس العضلة يومياً</h4>
+        <p class="text-gray-400 text-sm">العضلة تحتاج 48-72 ساعة للتعافي قبل تمرينها مرة أخرى.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Kids Section -->
+   <section id="kids" class="py-16 px-4 bg-gradient-to-b from-transparent via-blue-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-blue-500/20 rounded-full text-blue-400 text-sm font-medium mb-4">👶 للأطفال</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">صحة وتغذية الأطفال</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">دليل شامل لتغذية طفلك وحمايته</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-8"><!-- Healthy Foods -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-green-400 mb-4 flex items-center gap-2"><span class="text-2xl">✅</span> أطعمة مفيدة للأطفال</h3>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🥛</span>
+         <p class="text-white font-medium mt-1">الحليب</p>
+         <p class="text-gray-400 text-xs">لبناء العظام</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🥚</span>
+         <p class="text-white font-medium mt-1">البيض</p>
+         <p class="text-gray-400 text-xs">بروتين كامل</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🍎</span>
+         <p class="text-white font-medium mt-1">الفواكه</p>
+         <p class="text-gray-400 text-xs">فيتامينات طبيعية</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🥕</span>
+         <p class="text-white font-medium mt-1">الخضروات</p>
+         <p class="text-gray-400 text-xs">ألياف ومعادن</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🐟</span>
+         <p class="text-white font-medium mt-1">السمك</p>
+         <p class="text-gray-400 text-xs">أوميجا 3 للدماغ</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3 text-center"><span class="text-3xl">🥜</span>
+         <p class="text-white font-medium mt-1">المكسرات</p>
+         <p class="text-gray-400 text-xs">دهون صحية</p>
+        </div>
+       </div>
+      </div><!-- Harmful Foods -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2"><span class="text-2xl">🚫</span> أطعمة ضارة للأطفال</h3>
+       <div class="space-y-3">
+        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">🍭</span>
+          <div>
+           <p class="text-white font-medium">السكريات المفرطة</p>
+           <p class="text-gray-400 text-xs">تسبب السمنة وتسوس الأسنان وفرط النشاط</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">🥤</span>
+          <div>
+           <p class="text-white font-medium">المشروبات الغازية</p>
+           <p class="text-gray-400 text-xs">تضعف العظام وتسبب السمنة</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">🍟</span>
+          <div>
+           <p class="text-white font-medium">الوجبات السريعة</p>
+           <p class="text-gray-400 text-xs">دهون ضارة وسعرات فارغة</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">🧃</span>
+          <div>
+           <p class="text-white font-medium">العصائر المعلبة</p>
+           <p class="text-gray-400 text-xs">سكر مضاف ومواد حافظة</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3">
+         <div class="flex items-center gap-3"><span class="text-2xl">🍿</span>
+          <div>
+           <p class="text-white font-medium">الشيبسي والسناكس</p>
+           <p class="text-gray-400 text-xs">أملاح ومواد كيميائية ضارة</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Kids Sleep & Activity -->
+     <div class="grid md:grid-cols-2 gap-6 mt-8">
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-purple-400 mb-4">😴 ساعات النوم حسب العمر</h3>
+       <div class="space-y-2">
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">0-3 شهور</span> <span class="text-purple-400 font-bold">14-17 ساعة</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">4-11 شهر</span> <span class="text-purple-400 font-bold">12-15 ساعة</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">1-2 سنة</span> <span class="text-purple-400 font-bold">11-14 ساعة</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">3-5 سنوات</span> <span class="text-purple-400 font-bold">10-13 ساعة</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">6-12 سنة</span> <span class="text-purple-400 font-bold">9-11 ساعة</span>
+        </div>
+       </div>
+      </div>
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-cyan-400 mb-4">💧 كمية الماء للأطفال</h3>
+       <div class="space-y-2">
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">1-3 سنوات</span> <span class="text-cyan-400 font-bold">4 أكواب</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">4-8 سنوات</span> <span class="text-cyan-400 font-bold">5 أكواب</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">9-13 سنة (بنات)</span> <span class="text-cyan-400 font-bold">7 أكواب</span>
+        </div>
+        <div class="flex justify-between p-3 bg-white/5 rounded-xl"><span class="text-gray-300">9-13 سنة (أولاد)</span> <span class="text-cyan-400 font-bold">8 أكواب</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Pregnant Women Section -->
+   <section id="pregnant" class="py-16 px-4 bg-gradient-to-b from-transparent via-pink-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-pink-500/20 rounded-full text-pink-400 text-sm font-medium mb-4">🤰 للحوامل</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">دليل المرأة الحامل</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">معلومات شاملة لصحة الأم والجنين</p>
+     </div>
+     <div class="grid lg:grid-cols-3 gap-6"><!-- Essential Nutrients -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-pink-400 mb-4">🥗 العناصر الأساسية</h3>
+       <div class="space-y-3">
+        <div class="bg-white/5 rounded-xl p-3">
+         <div class="flex items-center gap-2 mb-1"><span class="text-lg">💊</span> <span class="font-bold text-white">حمض الفوليك</span>
+         </div>
+         <p class="text-gray-400 text-sm">400-800 ميكروجرام يومياً لمنع تشوهات الجنين</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+         <div class="flex items-center gap-2 mb-1"><span class="text-lg">🦴</span> <span class="font-bold text-white">الكالسيوم</span>
+         </div>
+         <p class="text-gray-400 text-sm">1000 ملجم يومياً لبناء عظام الجنين</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+         <div class="flex items-center gap-2 mb-1"><span class="text-lg">🩸</span> <span class="font-bold text-white">الحديد</span>
+         </div>
+         <p class="text-gray-400 text-sm">27 ملجم يومياً لمنع الأنيميا</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+         <div class="flex items-center gap-2 mb-1"><span class="text-lg">🐟</span> <span class="font-bold text-white">أوميجا 3</span>
+         </div>
+         <p class="text-gray-400 text-sm">مهم لتطور دماغ الجنين</p>
+        </div>
+       </div>
+      </div><!-- Foods to Avoid -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-red-400 mb-4">🚫 أطعمة يجب تجنبها</h3>
+       <div class="space-y-2">
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">السمك النيء:</span> <span class="text-gray-300"> خطر التسمم والزئبق</span>
+        </div>
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">اللحوم غير المطهية:</span> <span class="text-gray-300"> بكتيريا ضارة</span>
+        </div>
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">الجبن الطري:</span> <span class="text-gray-300"> خطر الليستيريا</span>
+        </div>
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">الكافيين الزائد:</span> <span class="text-gray-300"> لا تتجاوزي 200 ملجم</span>
+        </div>
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">البيض النيء:</span> <span class="text-gray-300"> خطر السالمونيلا</span>
+        </div>
+        <div class="bg-red-500/10 rounded-xl p-3 text-sm"><span class="text-red-400 font-bold">الأعشاب:</span> <span class="text-gray-300"> بعضها يسبب انقباضات</span>
+        </div>
+       </div>
+      </div><!-- Tips -->
+      <div class="card-gradient rounded-3xl p-6">
+       <h3 class="text-xl font-bold text-green-400 mb-4">💡 نصائح مهمة</h3>
+       <div class="space-y-3">
+        <div class="bg-green-500/10 rounded-xl p-3">
+         <p class="text-white font-medium mb-1">💧 الماء</p>
+         <p class="text-gray-400 text-sm">اشربي 8-10 أكواب يومياً</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3">
+         <p class="text-white font-medium mb-1">😴 النوم</p>
+         <p class="text-gray-400 text-sm">8-10 ساعات على الجانب الأيسر</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3">
+         <p class="text-white font-medium mb-1">🚶‍♀️ الحركة</p>
+         <p class="text-gray-400 text-sm">مشي خفيف 30 دقيقة يومياً</p>
+        </div>
+        <div class="bg-green-500/10 rounded-xl p-3">
+         <p class="text-white font-medium mb-1">🍽️ الوجبات</p>
+         <p class="text-gray-400 text-sm">5-6 وجبات صغيرة أفضل من 3 كبيرة</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Trimester Guide -->
+     <div class="mt-8 card-gradient rounded-3xl p-6 md:p-8">
+      <h3 class="text-2xl font-bold text-pink-400 mb-6 text-center">📅 التغذية حسب الثلث</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="bg-pink-500/10 rounded-2xl p-5 border border-pink-500/30">
+        <h4 class="font-bold text-pink-400 text-lg mb-3">الثلث الأول (1-3 شهور)</h4>
+        <ul class="space-y-2 text-gray-300 text-sm">
+         <li>• ركزي على حمض الفوليك</li>
+         <li>• تناولي وجبات صغيرة متكررة</li>
+         <li>• تجنبي الروائح المزعجة</li>
+         <li>• الزنجبيل يخفف الغثيان</li>
+        </ul>
+       </div>
+       <div class="bg-purple-500/10 rounded-2xl p-5 border border-purple-500/30">
+        <h4 class="font-bold text-purple-400 text-lg mb-3">الثلث الثاني (4-6 شهور)</h4>
+        <ul class="space-y-2 text-gray-300 text-sm">
+         <li>• زيدي البروتين والحديد</li>
+         <li>• تناولي الكالسيوم بكثرة</li>
+         <li>• السعرات: +340 سعر/يوم</li>
+         <li>• أوميجا 3 لدماغ الجنين</li>
+        </ul>
+       </div>
+       <div class="bg-blue-500/10 rounded-2xl p-5 border border-blue-500/30">
+        <h4 class="font-bold text-blue-400 text-lg mb-3">الثلث الثالث (7-9 شهور)</h4>
+        <ul class="space-y-2 text-gray-300 text-sm">
+         <li>• وجبات صغيرة (الجنين يضغط)</li>
+         <li>• السعرات: +450 سعر/يوم</li>
+         <li>• البروتين لنمو الجنين</li>
+         <li>• قللي الملح لتجنب التورم</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Healthy Foods Section -->
+   <section id="food" class="py-16 px-4 bg-gradient-to-b from-transparent via-yellow-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-yellow-500/20 rounded-full text-yellow-400 text-sm font-medium mb-4">🥗 وصفات</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">أطعمة صحية وطريقة عملها</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">وصفات لذيذة وصحية سهلة التحضير</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Recipe 1 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-green-500/30 to-green-700/30 flex items-center justify-center"><span class="text-6xl">🥗</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">سلطة الكينوا</h3>
+        <p class="text-gray-400 text-sm mb-3">غنية بالبروتين والألياف</p><button onclick="showRecipe('quinoa')" class="w-full py-2 bg-green-500/20 text-green-400 rounded-xl font-medium hover:bg-green-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Recipe 2 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-orange-500/30 to-orange-700/30 flex items-center justify-center"><span class="text-6xl">🍗</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">صدر دجاج مشوي</h3>
+        <p class="text-gray-400 text-sm mb-3">بروتين عالي ودهون قليلة</p><button onclick="showRecipe('chicken')" class="w-full py-2 bg-orange-500/20 text-orange-400 rounded-xl font-medium hover:bg-orange-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Recipe 3 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-blue-500/30 to-blue-700/30 flex items-center justify-center"><span class="text-6xl">🐟</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">سمك مشوي بالأعشاب</h3>
+        <p class="text-gray-400 text-sm mb-3">أوميجا 3 وبروتين</p><button onclick="showRecipe('fish')" class="w-full py-2 bg-blue-500/20 text-blue-400 rounded-xl font-medium hover:bg-blue-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Recipe 4 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-purple-500/30 to-purple-700/30 flex items-center justify-center"><span class="text-6xl">🥣</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">شوربة العدس</h3>
+        <p class="text-gray-400 text-sm mb-3">بروتين نباتي وحديد</p><button onclick="showRecipe('lentil')" class="w-full py-2 bg-purple-500/20 text-purple-400 rounded-xl font-medium hover:bg-purple-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Recipe 5 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-pink-500/30 to-pink-700/30 flex items-center justify-center"><span class="text-6xl">🥑</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">سلطة الأفوكادو</h3>
+        <p class="text-gray-400 text-sm mb-3">دهون صحية وفيتامينات</p><button onclick="showRecipe('avocado')" class="w-full py-2 bg-pink-500/20 text-pink-400 rounded-xl font-medium hover:bg-pink-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Recipe 6 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-cyan-500/30 to-cyan-700/30 flex items-center justify-center"><span class="text-6xl">🥒</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">سلطة خيار بالزبادي</h3>
+        <p class="text-gray-400 text-sm mb-3">منعشة وقليلة السعرات</p><button onclick="showRecipe('cucumber')" class="w-full py-2 bg-cyan-500/20 text-cyan-400 rounded-xl font-medium hover:bg-cyan-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Healthy Sweets Section -->
+   <section id="sweets" class="py-16 px-4 bg-gradient-to-b from-transparent via-purple-950/20 to-transparent">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-purple-500/20 rounded-full text-purple-400 text-sm font-medium mb-4">🍰 حلويات</span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">حلويات صحية</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">استمتعي بالحلو بدون ذنب!</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Sweet 1 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-amber-500/30 to-amber-700/30 flex items-center justify-center"><span class="text-6xl">🍫</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">كرات التمر والشوكولاتة</h3>
+        <p class="text-gray-400 text-sm mb-3">طاقة طبيعية بدون سكر مضاف</p><button onclick="showRecipe('dateballs')" class="w-full py-2 bg-amber-500/20 text-amber-400 rounded-xl font-medium hover:bg-amber-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Sweet 2 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-rose-500/30 to-rose-700/30 flex items-center justify-center"><span class="text-6xl">🍓</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">آيس كريم الفراولة</h3>
+        <p class="text-gray-400 text-sm mb-3">من الموز المجمد فقط!</p><button onclick="showRecipe('icecream')" class="w-full py-2 bg-rose-500/20 text-rose-400 rounded-xl font-medium hover:bg-rose-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Sweet 3 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-lime-500/30 to-lime-700/30 flex items-center justify-center"><span class="text-6xl">🥞</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">بان كيك الشوفان</h3>
+        <p class="text-gray-400 text-sm mb-3">فطور صحي وشهي</p><button onclick="showRecipe('pancake')" class="w-full py-2 bg-lime-500/20 text-lime-400 rounded-xl font-medium hover:bg-lime-500/30 transition-colors">عرض الوصفة</button>
+       </div>
+      </div><!-- Sweet 4 -->
+      <div class="recipe-card card-gradient rounded-3xl overflow-hidden">
+       <div class="h-40 bg-gradient-to-br from-violet-500/30 to-violet-700/30 flex items-center justify-center"><span class="text-6xl">🧁</span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-white text-lg mb-2">مافن الموز</h3>
+        <p class="text-gray-400 text-sm mb-3">بدون دقيق أبيض أو سكر</p><button onclick="showRecipe('muffin')" class="w-full py-2 bg-violet-500/20 text-violet-400 rounded-xl font-medium hover:bg-viol
